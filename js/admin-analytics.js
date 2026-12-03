@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",()=>{document.getElementById("analytics-stats").innerHTML=statCard("Store visitors","24,680","↑ 18.2%")+statCard("Orders","248","↑ 8.4%")+statCard("Gross sales",money(184500),"↑ 12.8%")+statCard("Conversion rate","3.6%","↑ 0.6%");});
