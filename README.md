@@ -1,57 +1,42 @@
-# Aera Storefront
+# AeraStore
 
-Standalone multi-page storefront and admin interface built with plain HTML, CSS and JavaScript. No framework or build step required.
+Multi-page storefront and admin interface built with plain HTML, CSS and JavaScript. No framework or build step required.
 
-## Storefront pages
+## Storefront
 - `index.html` — home / featured collection
 - `shop.html` — category filters, search and sorting
-- `product.html?id=linen-throw` — product details and quantity selection
+- `product.html` — product details and add to cart
 - `cart.html` — editable cart and totals
-- `checkout.html` — contact, shipping address, delivery and payment selection
+- `checkout.html` — delivery details and payment selection
 - `thank-you.html` — order confirmation
 
-## Admin pages
-- `admin.html` — store overview, revenue chart, recent activity and recent orders
-- `admin-orders.html` — order list, status filters, search, CSV export and demo status updates
-- `admin-customers.html` — customer overview, search and CSV export
-- `admin-products.html` — storefront product catalogue and search
-- `admin-analytics.html` — traffic, country sales and analytics overview
+## Admin workspace
+- `admin.html` — dashboard overview, live-activity visual, sales by country and recent orders
+- `admin-orders.html` — order list, status filters, search and CSV export
+- `admin-customers.html` — customer overview chart, stats, directory and search
+- `admin-products.html` — product catalogue and search
+- `admin-analytics.html` — users-per-minute bars and country sales insight
+- `admin-coupons.html` — coupon list
+- `admin-categories.html` — category list
+- `admin-transactions.html` — transaction summary and history
+- `admin-brands.html` — brand directory
+- `admin-add-product.html` — add-product form
+- `admin-media.html` — media library interface
+- `admin-reviews.html` — product review list
+- `admin-role.html` — admin roles and permissions
+- `admin-control.html` — store control settings
 
-## Structure
-```
-index.html
-shop.html
-product.html
-cart.html
-checkout.html
-thank-you.html
-admin.html
-admin-orders.html
-admin-customers.html
-admin-products.html
-admin-analytics.html
-css/style.css
-css/admin.css
-js/data.js
-js/common.js
-js/shop.js
-js/product.js
-js/cart.js
-js/checkout.js
-js/thank-you.js
-js/admin.js
-js/admin-orders.js
-js/admin-customers.js
-js/admin-products.js
-js/admin-analytics.js
-```
+## Shared assets
+- `css/style.css` — storefront styles
+- `css/admin.css` — admin layout and responsive styles
+- `js/admin.js` — shared admin navigation, sample data and dashboard
+- `js/admin-orders.js`, `js/admin-customers.js`, `js/admin-products.js`, `js/admin-analytics.js`, `js/admin-extra.js` — page interactions
+
+## Design reference
+The admin shell and the Order Management, Customers and Analytics screens were rebuilt against the supplied DealPort dashboard screenshots: white 230px sidebar, green active navigation, pale-green table headers, compact stat cards, customer activity chart, order table and analytics bars/country rows. The storefront files are kept separate from the admin interface.
 
 ## Run locally
-Open `index.html` for the storefront or `admin.html` for the admin workspace. The project works on static hosting such as GitHub Pages / Vercel.
+Open `index.html` for the storefront or `admin.html` for the admin workspace. The project can be deployed as a static site on Vercel or GitHub Pages.
 
-## Demo behaviour and production notes
-The storefront cart and latest order use browser localStorage. Checkout validates required fields and calculates standard/express delivery. Payment options are demonstration selections only; no real payment gateway or order backend is connected.
-
-The admin interface currently uses sample order, customer, revenue and analytics data. Order status changes and CSV exports work in the browser session, but they are not persisted to a database. Connect a secure backend, authenticated admin roles and a trusted payment provider before accepting real orders or exposing admin controls publicly.
-
-Product photography is loaded from Unsplash URLs; replace with owned assets before production.
+## Demo and production status
+This repository is a front-end demo. Order/customer/catalogue/analytics values are sample data. CSV exports, search and filters work locally. The add-product, coupon, category, brand, media and role controls are interface demos and do not persist changes. Checkout payment choices are not connected to a real gateway. Before production, connect authenticated server-side admin access, a database, media storage, order APIs and a payment provider.
